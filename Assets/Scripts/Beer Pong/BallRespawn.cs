@@ -4,6 +4,7 @@ using UnityEngine;
 public class BallRespawn : MonoBehaviour
 {
     public Transform respawnPoint;
+    [SerializeField] private float minimumY = 0f;
     private Rigidbody rb;
 
     private bool isScoring = false;
@@ -11,6 +12,24 @@ public class BallRespawn : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        if (respawnPoint == null)
+        {
+            GameObject rightHand = GameObject.Find("RightHand");
+            if (rightHand != null)
+            {
+                respawnPoint = rightHand.transform;
+            }
+        }
+
+        RespawnBall();
+    }
+
+    void Update()
+    {
+        if (transform.position.y < minimumY)
+        {
+            RespawnBall();
+        }
     }
 
     void OnCollisionEnter(Collision collision)
@@ -31,6 +50,11 @@ public class BallRespawn : MonoBehaviour
         if (other.CompareTag("CupTrigger") && !isScoring)
         {
             isScoring = true; 
+
+            if (other.GetComponentInParent<RainbowColor>() != null)
+            {
+                GameTimer.Instance?.StopTimer();
+            }
             
             if (other.transform.parent != null)
             {

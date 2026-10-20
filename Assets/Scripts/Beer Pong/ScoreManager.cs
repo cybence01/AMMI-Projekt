@@ -1,15 +1,21 @@
 using UnityEngine;
 using TMPro;
+using System;
+using UnityEngine.InputSystem;
 
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager instance;
 
+    public static event Action AllCupsScored;
+
     public int score = 0;
-    public int maxCups = 10;
+    public int maxCups = 4;
+    [SerializeField] private bool enableTestCupKeys;
     
     public TextMeshProUGUI scoreText;
     public ParticleSystem confettiParticles;
+    private readonly bool[] testCupsScored = new bool[4];
 
     void Awake()
     {
@@ -22,6 +28,48 @@ public class ScoreManager : MonoBehaviour
         UpdateScoreDisplay();
     }
 
+    void Update()
+    {
+        if (!enableTestCupKeys)
+        {
+            return;
+        }
+
+        for (int cupIndex = 0; cupIndex < testCupsScored.Length; cupIndex++)
+        {
+            if (Keyboard.current == null)
+            {
+                return;
+            }
+
+            bool pressed = cupIndex switch
+            {
+                0 => Keyboard.current.digit1Key.wasPressedThisFrame,
+                1 => Keyboard.current.digit2Key.wasPressedThisFrame,
+                2 => Keyboard.current.digit3Key.wasPressedThisFrame,
+                3 => Keyboard.current.digit4Key.wasPressedThisFrame,
+                _ => false
+            };
+
+            if (pressed)
+            {
+                ToggleTestCup(cupIndex);
+            }
+        }
+    }
+
+    private void ToggleTestCup(int cupIndex)
+    {
+        if (testCupsScored[cupIndex])
+        {
+            return;
+        }
+
+        testCupsScored[cupIndex] = true;
+        AddPoint();
+        Debug.Log($"[ScoreManager] Test cup {cupIndex + 1} activated.");
+    }
+
     public void AddPoint()
     {
         score++;
@@ -32,9 +80,13 @@ public class ScoreManager : MonoBehaviour
 
         if (score >= maxCups)
         {
-            // DIAGNOSTIC LOG 2: Triggers if math says we hit 10
             Debug.Log("[ScoreManager] Threshold reached. Firing confetti!");
             if (confettiParticles != null) confettiParticles.Play();
+
+            if (score == maxCups)
+            {
+                AllCupsScored?.Invoke();
+            }
         }
         else
         {
