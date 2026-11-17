@@ -1426,6 +1426,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3614222833683341919, guid: 028269a891ea95643be5ed6d3ad0a101, type: 3}
   m_PrefabInstance: {fileID: 823205852}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &949108075
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 949108077}
+  - component: {fileID: 949108076}
+  m_Layer: 0
+  m_Name: GameFeedBack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &949108076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949108075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4563cccdd5f0940d9805fccc46eb976c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameFeedback
+  splashSound: {fileID: 8300000, guid: cfbac716e572943d191b2f589453166d, type: 3}
+  failSound: {fileID: 8300000, guid: 065b61bd099844f77982926f0c93279b, type: 3}
+  volume: 1
+  splashHaptic: {fileID: 2460798210113038985, guid: b31bbde95357042b889a36319a878344, type: 3}
+  failHaptic: {fileID: 2460798210113038985, guid: 065670db3690145728f96c118acf90fa, type: 3}
+  hapticController: 2
+--- !u!4 &949108077
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949108075}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.50926, y: -0, z: 1.73619}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1042180904
 GameObject:
   m_ObjectHideFlags: 0
@@ -3002,3 +3052,4 @@ SceneRoots:
   - {fileID: 1605751006}
   - {fileID: 1387601101}
   - {fileID: 1294117840}
+  - {fileID: 949108077}
