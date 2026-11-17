@@ -2,13 +2,20 @@ using UnityEngine;
 
 public class Cup : MonoBehaviour
 {
+    [SerializeField] private GameObject cupRoot;
+
+    private void Awake()
+    {
+        if (cupRoot == null) cupRoot = transform.parent.gameObject;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (!other.TryGetComponent(out Ball ball) || !ball.TryResolve()) return;
 
-        GameFeedback.Instance.PlayHit(transform.position);
+        GameFeedback.Instance.PlayHit(cupRoot.transform.position);
         Destroy(ball.gameObject, 0.1f);
-        gameObject.SetActive(false);
-        // ScoreManager.Instance.AddPoint();  // hook up your score here
+        cupRoot.SetActive(false);
+        // ScoreManager.Instance.AddPoint();
     }
 }
