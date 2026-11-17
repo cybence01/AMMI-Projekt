@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2104177780769917775}
   - component: {fileID: 4396798396931916249}
-  - component: {fileID: 853993291451505473}
+  - component: {fileID: 1938752574557357568}
   m_Layer: 0
   m_Name: ScoreZone
   m_TagString: CupTrigger
@@ -54,7 +54,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.04
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &853993291451505473
+--- !u!114 &1938752574557357568
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -148,9 +148,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8419439358810373, guid: 1e8d58a2847656848861ffba9917ca63, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6119802368652061051}
-    - targetCorrespondingSourceObject: {fileID: 8419439358810373, guid: 1e8d58a2847656848861ffba9917ca63, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7364024637462499344}
   m_SourcePrefab: {fileID: 100100000, guid: 1e8d58a2847656848861ffba9917ca63, type: 3}
 --- !u!4 &3614222833683341919 stripped
 Transform:
@@ -184,15 +181,3 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1198743231517016826, guid: 6558336746824ab4da7f7d3ae1271a03, type: 3}
---- !u!114 &7364024637462499344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4135320579383064805}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e8696f5234aa48e08c18c6b88fe45cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Cup
