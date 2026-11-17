@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4171219385248883288}
   - component: {fileID: 962107250664276860}
   - component: {fileID: -7857416507144795554}
+  - component: {fileID: 5825535012227102460}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Ball
@@ -123,7 +124,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1457208222236798179}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 0.3
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -284,4 +285,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bf35315eb77b8c468961181b40b3cce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallRespawn
-  respawnPoint: {x: 0, y: 0, z: 0}
+  respawnPoint: {fileID: 0}
+  minimumY: 0
+--- !u!114 &5825535012227102460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457208222236798179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3df336cad3f447d5956c3e34279b9eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ball
