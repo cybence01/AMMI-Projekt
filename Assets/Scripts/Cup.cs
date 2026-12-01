@@ -10,12 +10,14 @@ public class Cup : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other)
-    {
-        if (!other.TryGetComponent(out Ball ball) || !ball.TryResolve()) return;
+{
+    if (!other.CompareTag("Ball")) return;
 
-        GameFeedback.Instance.PlayHit(cupRoot.transform.position);
-        Destroy(ball.gameObject, 0.1f);
-        cupRoot.SetActive(false);
-        // ScoreManager.Instance.AddPoint();
-    }
+    ScoreManager.instance.AddPoint();
+    cupRoot.SetActive(false);
+
+    BallRespawn respawn = other.GetComponentInParent<BallRespawn>();
+    if (respawn != null) respawn.RespawnBall();   // normal ball: move it back
+    else Destroy(other.gameObject);               // sound ball: YellThrower spawns a new one
+}
 }

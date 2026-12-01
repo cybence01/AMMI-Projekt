@@ -70,10 +70,12 @@ public class ScoreManager : MonoBehaviour
         Debug.Log($"[ScoreManager] Test cup {cupIndex + 1} activated.");
     }
 
+    public static event System.Action PointAdded;
     public void AddPoint()
     {
         score++;
         UpdateScoreDisplay();
+        PointAdded?.Invoke();
 
         // DIAGNOSTIC LOG 1: Tells us the exact math
         Debug.Log("[ScoreManager] Score is now: " + score + " | MaxCups is: " + maxCups);

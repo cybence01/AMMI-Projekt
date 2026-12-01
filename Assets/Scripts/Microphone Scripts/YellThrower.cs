@@ -1,5 +1,4 @@
-using System;
-using Unity.VisualScripting;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class YellThrower : MonoBehaviour
@@ -22,36 +21,44 @@ public class YellThrower : MonoBehaviour
     public float maxSpeed = 8f;
 
     [Header("Aim")]
-    public float upwardOffsetDegrees = 0f; //Possibility of more tilt
+    public float upwardOffsetDegrees = 0f;
 
     [Header("Respawn")]
     public float respawnDelay = 1.5f;
     public float ballLifeTime = 8f;
 
     Rigidbody ball;
+    readonly List<Rigidbody> thrown = new List<Rigidbody>();
     bool yelling;
     float yellTime;
     float silenceTime;
     float peakDB;
 
-    void Start()
-{
-    // Spawn first so the ball exists immediately, no matter what else fails
-    if (spawnPoint == null || ballPrefab == null)
+    void OnEnable()
     {
-        Debug.LogError("YellThrower: assign Spawn Point and Ball Prefab in the Inspector.");
-        enabled = false;
-        return;
+        if (spawnPoint == null || ballPrefab == null)
+        {
+            Debug.LogError("YellThrower: assign Spawn Point and Ball Prefab in the Inspector.");
+            enabled = false;
+            return;
+        }
+
+        if (aimTransform == null && Camera.main != null)
+            aimTransform = Camera.main.transform;
+
+        yelling = false;
+        if (ball == null) SpawnBall();
     }
 
-    SpawnBall();
-
-    if (aimTransform == null)
+    void OnDisable()
     {
-        if (Camera.main != null) aimTransform = Camera.main.transform;
-        else Debug.LogError("YellThrower: no Aim Transform set and no camera tagged MainCamera.");
+        CancelInvoke();
+
+        // remove balls still in flight so they don't linger in normal mode
+        foreach (var b in thrown)
+            if (b != null) Destroy(b.gameObject);
+        thrown.Clear();
     }
-}
 
     void Update()
     {
@@ -64,7 +71,7 @@ public class YellThrower : MonoBehaviour
             if (!yelling)
             {
                 yelling = true;
-                yellTime = 0f; 
+                yellTime = 0f;
                 peakDB = dB;
             }
             yellTime += Time.deltaTime;
@@ -96,10 +103,8 @@ public class YellThrower : MonoBehaviour
         float speed = Mathf.Lerp(minSpeed, maxSpeed, power);
 
         Vector3 dir = aimTransform.forward;
-        if (upwardOffsetDegrees !=0f)
-        {
+        if (upwardOffsetDegrees != 0f)
             dir = Quaternion.AngleAxis(-upwardOffsetDegrees, aimTransform.right) * dir;
-        }
 
         ball.transform.SetParent(null);
         ball.isKinematic = false;
@@ -107,6 +112,7 @@ public class YellThrower : MonoBehaviour
         ball.linearVelocity = dir * speed;
 
         Destroy(ball.gameObject, ballLifeTime);
+        thrown.Add(ball);
         ball = null;
         Invoke(nameof(SpawnBall), respawnDelay);
     }

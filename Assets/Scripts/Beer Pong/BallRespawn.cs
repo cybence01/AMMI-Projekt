@@ -61,7 +61,7 @@ public class BallRespawn : MonoBehaviour
                 Destroy(other.transform.parent.gameObject);
             }
             
-            ScoreManager.instance.AddPoint();
+            //ScoreManager.instance.AddPoint();
             RespawnBall();
         }
     }
