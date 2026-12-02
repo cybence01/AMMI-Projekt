@@ -1628,56 +1628,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3614222833683341919, guid: 028269a891ea95643be5ed6d3ad0a101, type: 3}
   m_PrefabInstance: {fileID: 823205852}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &949108075
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 949108077}
-  - component: {fileID: 949108076}
-  m_Layer: 0
-  m_Name: GameFeedBack
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &949108076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 949108075}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4563cccdd5f0940d9805fccc46eb976c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameFeedback
-  splashSound: {fileID: 8300000, guid: cfbac716e572943d191b2f589453166d, type: 3}
-  failSound: {fileID: 8300000, guid: 065b61bd099844f77982926f0c93279b, type: 3}
-  volume: 1
-  splashHaptic: {fileID: 2460798210113038985, guid: b31bbde95357042b889a36319a878344, type: 3}
-  failHaptic: {fileID: 2460798210113038985, guid: 065670db3690145728f96c118acf90fa, type: 3}
-  hapticController: 2
---- !u!4 &949108077
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 949108075}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.50926, y: -0, z: 1.73619}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1042180904
 GameObject:
   m_ObjectHideFlags: 0
@@ -1967,7 +1917,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioFeedback
   audioSource: {fileID: 1100591425}
   dripSound: {fileID: 8300000, guid: cfbac716e572943d191b2f589453166d, type: 3}
-  buzzSound: {fileID: 8300000, guid: 065b61bd099844f77982926f0c93279b, type: 3}
+  buzzSound: {fileID: 8300000, guid: 18edf130c8f386b479e501e2549f56b1, type: 3}
   volume: 1
 --- !u!4 &1100591424
 Transform:
@@ -2081,6 +2031,52 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1100785775
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1100785776}
+  - component: {fileID: 1100785777}
+  m_Layer: 0
+  m_Name: HapticFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1100785776
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100785775}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.04686, y: 0.28616, z: 7.77}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1100785777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100785775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 806e79e5fb178fd479a5b833ca97f108, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HapticFeedback
+  pointClip: {fileID: 2460798210113038985, guid: b31bbde95357042b889a36319a878344, type: 3}
+  buzzClip: {fileID: 2460798210113038985, guid: 065670db3690145728f96c118acf90fa, type: 3}
 --- !u!1001 &1181936787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3155,7 +3151,7 @@ MonoBehaviour:
   maxSpeed: 10
   upwardOffsetDegrees: 2
   respawnDelay: 1.5
-  ballLifeTime: 5
+  ballLifeTime: 1.2
 --- !u!1001 &1982067639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3546,6 +3542,6 @@ SceneRoots:
   - {fileID: 1313002808}
   - {fileID: 1605751006}
   - {fileID: 1294117840}
-  - {fileID: 949108077}
   - {fileID: 2002035281}
   - {fileID: 1100591424}
+  - {fileID: 1100785776}

@@ -14,9 +14,11 @@ public class AudioFeedback : MonoBehaviour
     private void PlayDrip()
     {
         audioSource.PlayOneShot(dripSound, volume);
+        HapticFeedback.Instance.PlayPoint();
     } 
     public void PlayBuzz()
     {
         audioSource.PlayOneShot(buzzSound, volume);
+        HapticFeedback.Instance.PlayBuzz();
     }
 }
